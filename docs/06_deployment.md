@@ -19,7 +19,9 @@
 4. Open `https://24b031075.fast-page.org` → check in a real browser (see checks below).
 5. Release: `git tag -a v1.0 -m "TSIS #01 release" && git push origin v1.0`; the commit SHA of `v1.0` is submitted in the form.
 
-Deployments made: prototype build (≈20:00, before the review) and final build after review fixes (commit `dd56167`, ≈22:50).
+Deployments made: prototype build (≈20:00), review-fix build (`dd56167`, 22:47), v1.0 build with versioned assets (`6272c3f`, 22:53), final `.htaccess` with no-cache HTML (`560b5cf`).
+
+On every release bump the `?v=` value in `index.html` and `404.html` so browsers fetch the new CSS/JS.
 
 ## Environment variables and secrets
 
@@ -36,7 +38,20 @@ None. The site is static: no API keys, database credentials or tokens exist. Hos
 
 Run in a real browser (built-in Chromium browser of the Claude desktop app) against the public URL with [`evidence/automated/hosted_checks.js`](evidence/automated/hosted_checks.js); results in `tests.csv` (hosted tests) and `evidence/deployed/`.
 
-See the hosted test rows in `tests.csv` (T-21 onwards).
+| Check | Result (06.12.2026) |
+| --- | --- |
+| HTTPS, valid certificate, `charset UTF-8` | PASS |
+| 8 `data-section` blocks, 29 courses | PASS |
+| KK / RU / EN: `<html lang>`, titles, alt texts, no empty text | PASS (after D-15 fix) |
+| 375 px: no horizontal scroll, menu, language buttons visible | PASS |
+| All assets 200, no `http:` references, 8 external links https + noopener | PASS |
+| Security headers (HSTS, nosniff, Referrer-Policy, X-Frame-Options) | PASS |
+| `/abc` → 404 custom page with skip link | PASS |
+| Form validation messages in EN and KK | PASS |
+
+Details: `evidence/deployed/hosted-results.md`, rows T-21…T-27 in `tests.csv`.
+
+Defect found only on the hosted site: **D-15** — the host caches JS/CSS/HTML for 30 days, so the first redeploy paired new HTML with an old cached dictionary. Fixed with versioned asset URLs (`?v=1.0`; bump on each release) and `Cache-Control: no-cache` for HTML.
 
 ## Rollback
 

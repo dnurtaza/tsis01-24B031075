@@ -141,10 +141,10 @@ def report():
     # Appendix B: screenshots
     ev = DOCS / "evidence"
     shots = []
-    for sub_dir in ["automated/hosted-run", "automated/local-run", "deployed", "manual"]:
+    for sub_dir in ["deployed", "automated/local-run", "review"]:
         d = ev / sub_dir
         if d.exists():
-            shots += sorted(d.glob("*.png"))
+            shots += sorted(list(d.glob("*.png")) + list(d.glob("*.jpg")))
     b = "<h1>Appendix B — Screenshots</h1>"
     for s in shots:
         rel = s.relative_to(ROOT)

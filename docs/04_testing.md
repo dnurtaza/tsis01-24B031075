@@ -4,18 +4,18 @@ Traceability: every acceptance criterion AC-01…AC-12 in [`requirements.csv`](r
 
 | AC | Tests |
 | --- | --- |
-| AC-01 kk/ru/en switching, `<html lang>` | T-01, T-02, T-17 |
+| AC-01 kk/ru/en switching, `<html lang>` | T-01, T-02, T-17, T-21 (hosted) |
 | AC-02 persistence after reload | T-03 |
 | AC-03 education via navigation | T-04 |
-| AC-04 375 px, no horizontal scroll | T-15 |
-| AC-05 mobile menu | T-16 |
-| AC-06 HTTPS links, `noopener` | T-06 |
-| AC-07 form validation messages | T-07 |
+| AC-04 375 px, no horizontal scroll | T-15, T-22 (hosted) |
+| AC-05 mobile menu | T-16, T-23 (hosted) |
+| AC-06 HTTPS links, `noopener` | T-06, T-24 (hosted) |
+| AC-07 form validation messages | T-07, T-25 (hosted) |
 | AC-08 form hand-off to Telegram | T-08 |
 | AC-09 skip link | T-09 |
-| AC-10 translated alt text | T-10 |
+| AC-10 translated alt text | T-10, T-27 (hosted) |
 | AC-11 privacy statement | T-11 |
-| AC-12 404 page | T-14 |
+| AC-12 404 page | T-14, T-26 (hosted) |
 | AC-09 also on 404 | T-20 |
 | (no AC) markers/meta, axe-core, console/HTTP errors, i18n failure, reveal opacity | T-05, T-12, T-13, T-18, T-19 |
 
@@ -29,6 +29,9 @@ Tool: [`evidence/automated/site_tests.py`](evidence/automated/site_tests.py) —
 | Local run 2 | same, after D-02 fix | 2026-12-06 | 16/16 PASS | `evidence/automated/local-run/results.json` |
 | Local run 3 | same, after subjects rework (exchange 03) | 2026-12-06 | 16/16 PASS | exchange 03 |
 | Local run 4 | same, after review fixes (exchange 05) + new tests T-18…T-20 | 2026-12-06 | 19/19 PASS | `evidence/automated/local-run/` (screenshots + results.json) |
+| Hosted run 1 | https://24b031075.fast-page.org, real Chromium browser | 2026-12-06 22:50 | FAIL — 23 empty texts (D-15) | `evidence/deployed/hosted-results.md` |
+| Local run 5 | after D-15 fix (versioned assets) | 2026-12-06 | 19/19 PASS | console output |
+| Hosted run 2 | https://24b031075.fast-page.org, desktop + 375 px | 2026-12-06 22:54 | T-21…T-27 PASS | `evidence/deployed/` |
 
 Static checks performed in addition:
 
@@ -51,6 +54,7 @@ Checklist given to the tester: open the site on a phone; switch KK → RU → EN
 | D-02 | Automated run 1 (T-08) | Test read the popup's final URL; the test machine cannot reach t.me, so it saw `chrome-error://` | Low (test defect, not a site defect) | Test now checks the URL the popup requested | `97dd974` | T-08 PASS |
 | D-03 | Visual review after exchange 03 | Course codes in the subjects list were misaligned (auto-sized grid column) | Low | Fixed `5.6rem` code column; single column under 480 px | `d45dd0b` | T-15 PASS, screenshots |
 | D-04 | Author review (exchange 02/03/05) | AI draft subject list contained courses not in my study plan (law, circuits) and a guessed current semester | High (false claim) | Replaced with the 29 courses from my KBTU transcript | `d45dd0b`, `dd56167` | T-02 PASS, manual check |
+| D-15 | Hosted run 1 (T-21) | Host sends `Cache-Control: max-age=2592000` for JS/CSS/HTML; new HTML + cached old dictionary → 23 course texts empty for returning visitors | High | Versioned asset URLs `?v=1.0`; `.htaccess` sets `Cache-Control: no-cache` for `.html` | `6272c3f`, `560b5cf` | T-21…T-27 PASS |
 | D-05…D-14 | Agentic review F-01…F-11 (`05_ai_review.md`) | Blank page if `i18n.js` fails; clipped focus; missing headers; no skip link on 404; clipboard order; fade on reveal; doubled link name; missing semester; list semantics; CSS fallback | Medium/low | Review decisions R-01…R-11 | `dd56167` | T-18, T-19, T-20 PASS; 19/19 |
 
 ## HTTPS, input validation, secrets, authentication, failure handling, backup
