@@ -16,7 +16,7 @@ Trilingual (Kazakh / Russian / English) personal website built through a documen
 | | |
 | --- | --- |
 | Website (HTTPS) | see `submission.json` → `site_url` |
-| Repository | https://github.com/dnurtaza/tsis01-24b031075 |
+| Repository | https://github.com/dnurtaza/tsis01-24B031075 |
 | Release | tag `v1.0` |
 | Vibe-coding platform | Claude (claude.ai) — no public share link |
 
