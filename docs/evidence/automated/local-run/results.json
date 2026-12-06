@@ -3,14 +3,14 @@
   "test_id": "T-01",
   "result": "PASS",
   "actual": "html lang=kk; title=Нұртаза Даниял — ҚБТУ студенті және бағдарламашы",
-  "evidence": "/tmp/run1/desktop-kk.png",
+  "evidence": "/tmp/run2/desktop-kk.png",
   "date": "2026-12-06"
  },
  {
   "test_id": "T-02",
   "result": "PASS",
   "actual": "{'ru': ('ru', 'Даниял Нуртаза — студент КБТУ и разработчик'), 'en': ('en', 'Daniyal Nurtaza — KBTU student and software developer')}; missing keys={'kk': [], 'ru': [], 'en': []}",
-  "evidence": "/tmp/run1/desktop-ru.png",
+  "evidence": "/tmp/run2/desktop-ru.png",
   "date": "2026-12-06"
  },
  {
@@ -101,14 +101,14 @@
   "test_id": "T-15",
   "result": "PASS",
   "actual": "scrollWidth vs innerWidth: {'kk': [375, 375], 'ru': [375, 375], 'en': [375, 375]}",
-  "evidence": "/tmp/run1/mobile-kk.png",
+  "evidence": "/tmp/run2/mobile-kk.png",
   "date": "2026-12-06"
  },
  {
   "test_id": "T-16",
   "result": "PASS",
   "actual": "menu opened=True; closed after tap=True; projects in view=True; lang buttons visible=True",
-  "evidence": "/tmp/run1/mobile-menu-open.png",
+  "evidence": "/tmp/run2/mobile-menu-open.png",
   "date": "2026-12-06"
  }
 ]
