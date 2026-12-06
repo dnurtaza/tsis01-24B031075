@@ -1,0 +1,53 @@
+%% Component diagram (Mermaid class diagram notation) — static site on InfinityFree
+classDiagram
+  direction LR
+  class index_html {
+    <<HTML page>>
+    header: brand, nav, lang buttons, menu button
+    sections: data-section x8
+    contact form
+    footer
+  }
+  class page_404_html {
+    <<HTML page>>
+    lang buttons
+    link to home
+  }
+  class style_css {
+    <<stylesheet>>
+    design tokens, light/dark
+    responsive breakpoints 960/800/640/420
+    reduced-motion rules
+  }
+  class i18n_js {
+    <<content dictionary>>
+    I18N.kk / I18N.ru / I18N.en
+    ~110 keys per language
+  }
+  class main_js {
+    <<controller>>
+    initialLang()
+    applyLang(lang)
+    setLang(lang)
+    initMenu()
+    initReveal()
+    initForm()
+  }
+  class htaccess {
+    <<Apache config>>
+    force HTTPS 301
+    UTF-8 charset
+    ErrorDocument 404
+  }
+  class Telegram {
+    <<external>>
+    t.me/dnurtaza
+  }
+  index_html ..> style_css : links
+  index_html ..> main_js : loads
+  index_html ..> i18n_js : loads
+  page_404_html ..> style_css
+  page_404_html ..> main_js
+  main_js --> i18n_js : reads strings
+  main_js ..> Telegram : opens new tab (form)
+  htaccess ..> index_html : serves over HTTPS

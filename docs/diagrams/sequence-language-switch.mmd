@@ -1,0 +1,21 @@
+%% Sequence diagram — selecting a language (US-01, AC-01, AC-02)
+sequenceDiagram
+  actor V as Visitor
+  participant B as Browser (index.html)
+  participant M as main.js
+  participant D as i18n.js (window.I18N)
+  participant S as localStorage
+  V->>B: open https://<site>/
+  B->>M: DOMContentLoaded
+  M->>M: initialLang(): ?lang → localStorage → navigator.language → "en"
+  M->>S: getItem("site-lang")
+  S-->>M: "ru" | null
+  M->>D: lookup keys for language
+  M->>B: set textContent, alt, aria-label, <title>, meta description, <html lang>
+  V->>B: click button data-testid="lang-kk"
+  B->>M: click handler → setLang("kk")
+  M->>D: t("kk", key) for every [data-i18n]
+  D-->>M: Kazakh strings (fallback to English if a key is missing)
+  M->>B: update DOM, html lang="kk", aria-pressed
+  M->>S: setItem("site-lang","kk") (try/catch)
+  M->>B: history.replaceState(?lang=kk)

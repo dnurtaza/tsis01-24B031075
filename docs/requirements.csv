@@ -1,1 +1,41 @@
 id,type,parent,text,priority,iteration
+FR-01,FR,,Visitor can switch the language between Kazakh (kk) Russian (ru) and English (en) on every main page,high,1
+FR-02,FR,,Home section shows the name a short introduction and links to projects and contact,high,1
+FR-03,FR,,Education section shows KBTU the school (SITE) the major (CSS) and the previous high school,high,1
+FR-04,FR,,Subjects section lists selected courses with an accurate one-line description each,high,1
+FR-05,FR,,Activities section lists hobbies achievements and extracurricular activities,high,1
+FR-06,FR,,Projects section lists projects with external links only where safe to publish,medium,1
+FR-07,FR,,Plans section lists future study and career plans,medium,1
+FR-08,FR,,Contact section lists public professional profiles (Telegram GitHub LinkedIn Instagram),high,1
+FR-09,FR,,Contact form validates name and message and hands the composed message to Telegram without a server,medium,2
+FR-10,FR,,Privacy section states what data the site stores and what personal data is deliberately not published,high,1
+FR-11,FR,,Selected language is kept after reload (localStorage) and can be set by the ?lang= URL parameter,medium,2
+FR-12,FR,,Unknown URLs show a trilingual 404 page with a link to the home page,low,2
+NFR-01,NFR,,Responsiveness: layout works from 375 px wide with no horizontal scrolling in any language,high,1
+NFR-02,NFR,,Usability: language buttons stay visible in the header on desktop and mobile; any section is reachable in at most two clicks,high,1
+NFR-03,NFR,,Accessibility: semantic landmarks; skip link; translated alt text on every image; labelled form controls; visible focus; reduced-motion support; zero axe-core WCAG 2.1 AA violations,high,1
+NFR-04,NFR,,Privacy: no cookies analytics or trackers; no phone number home address grades documents or private photos are published,high,1
+NFR-05,NFR,,Security: site served only over HTTPS with no http:// assets; no secrets in the repository; user input is inserted as text only (no innerHTML),high,2
+NFR-06,NFR,,Performance: no external runtime dependencies or web fonts; total page weight under 100 KB,medium,1
+NFR-07,NFR,,Maintainability: all user-visible strings live in one dictionary keyed by stable ids; HTML CSS and JS are separated,medium,1
+NFR-08,NFR,,Internationalisation: UTF-8 everywhere; <html lang> matches the selected language; Kazakh letters render correctly,high,1
+US-01,US,FR-01,As a Kazakh-speaking visitor I want to read the whole site in Kazakh so that I understand all content,high,1
+AC-01,AC,US-01,"Given the home page, When I select KK (or RU or EN), Then every text, title and alt text is in that language and <html lang> equals the language code",high,1
+AC-02,AC,US-01,"Given I selected RU, When I reload the page, Then the page is still in Russian",medium,2
+US-02,US,FR-03,As a recruiter I want to find the education details quickly so that I can assess the candidate,high,1
+AC-03,AC,US-02,"Given the home page, When I click Education in the navigation, Then the education section with KBTU, SITE, the major and the previous school is shown",high,1
+US-03,US,NFR-01,As a mobile visitor I want the site to fit my phone screen so that I can read without zooming,high,1
+AC-04,AC,US-03,"Given a 375 px wide screen, When the page loads in any language, Then there is no horizontal scrolling",high,1
+AC-05,AC,US-03,"Given a 375 px wide screen, When I open the menu and tap a section, Then the menu closes and the section is shown while language buttons stay visible",high,1
+US-04,US,FR-06,As a visitor I want to open the projects so that I can see real work,medium,1
+AC-06,AC,US-04,"Given the projects and contact sections, When I open an external link, Then it uses HTTPS and opens in a new tab with rel=noopener",medium,1
+US-05,US,FR-09,As a visitor I want to send a message so that I can contact Daniyal without seeing private data,medium,2
+AC-07,AC,US-05,"Given the contact form, When I submit an empty or too short name or message, Then an error in the current language appears next to the field and the field is marked aria-invalid",medium,2
+AC-08,AC,US-05,"Given a valid name and message, When I submit, Then the message is composed as plain text and Telegram (t.me/dnurtaza) opens in a new tab",medium,2
+US-06,US,NFR-03,As a keyboard or screen-reader user I want accessible navigation so that I can use the site without a mouse,high,1
+AC-09,AC,US-06,"Given the page is loaded, When I press Tab once, Then a visible skip link to the main content receives focus",high,1
+AC-10,AC,US-06,"Given any language, When images are rendered, Then every image has non-empty alt text in that language",high,1
+US-07,US,FR-10,As a privacy-conscious visitor I want to know what the site stores so that I can trust it,high,1
+AC-11,AC,US-07,"Given the privacy section in any language, When I read it, Then it states that there are no cookies or analytics and that only the language choice is kept in localStorage",high,1
+US-08,US,FR-12,As a visitor who followed a broken link I want a clear error page so that I can return home,low,2
+AC-12,AC,US-08,"Given an unknown URL, When it is opened, Then a 404 page with language buttons and a link to the home page is shown",low,2

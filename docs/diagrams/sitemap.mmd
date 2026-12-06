@@ -1,0 +1,14 @@
+%% Sitemap — one HTML page with anchored sections, plus a 404 page.
+flowchart TD
+  ROOT["/ (index.html)<br/>?lang=kk | ru | en"]
+  ROOT --> INTRO["#intro — Home"]
+  ROOT --> EDU["#education — Education"]
+  ROOT --> SUBJ["#subjects — Subjects"]
+  ROOT --> ACT["#activities — Hobbies, achievements, activities"]
+  ROOT --> PROJ["#projects — Projects"]
+  ROOT --> PLANS["#plans — Future plans"]
+  ROOT --> CONTACT["#contact — Contact + form"]
+  ROOT --> PRIV["#privacy — Privacy"]
+  NF["/404.html — Not found"] -->|link| ROOT
+  PROJ -.->|external, HTTPS| EXT1["weplay.io / arhiteach.com / github.com"]
+  CONTACT -.->|external, HTTPS| EXT2["t.me / github.com / linkedin.com / instagram.com"]
