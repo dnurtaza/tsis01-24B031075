@@ -246,8 +246,9 @@ ul, ol { margin: 0; padding: 0; }
 
 /* ===== Motion ===== */
 @keyframes float-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-.js-reveal .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
-.js-reveal .reveal.visible { opacity: 1; transform: none; }
+/* Content is never hidden by default: the animation only plays once a section
+   enters the viewport, so full-page screenshots, print and no-JS show everything. */
+.js-reveal .reveal.visible { animation: float-in .6s ease-out both; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
