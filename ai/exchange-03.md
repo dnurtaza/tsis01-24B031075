@@ -34,7 +34,7 @@ Message to me:
 > Subjects are now your 17 KBTU courses grouped by semester (code + name + one-line description). No grades or GPA, and the transcript screenshot is **not** committed. The law courses are gone. I kept Software Engineering + Web Development as "current semester"; tell me if Web Dev is wrong.
 >
 > **3 blockers only you can clear:**
-> 1. **GitHub push is still refused (403).** Install the Claude GitHub App on the repo: https://github.com/apps/claude/installations/select_target → dnurtaza → *Only select repositories* → `tsis01-24B031075` → Install/Save. 7 meaningful commits are waiting.
+> 1. **GitHub push is still refused (403).** Install the Claude GitHub App on the repo: https://github.com/apps/claude/installations/select_target → dnurtaza → *Only select repositories* → `tsis01-24b031075` → Install/Save. 7 meaningful commits are waiting.
 > 2. **Hosting:** `https://24b031075.fast-page.org` doesn't respond yet. In the InfinityFree client area: SSL Certificates → request a free certificate for that subdomain (or confirm it's issued). Control panel → Online File Manager → `htdocs/`: delete the default `index2.html`, upload `site-upload.zip`, right-click → Extract, then delete the zip. `.htaccess` must end up in `htdocs/` next to `index.html`.
 > 3. **Teacher checkpoints:** did you actually show requirements/design/prototype to the teacher on any date? If not, I'll write "not held".
 >
