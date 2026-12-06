@@ -21,7 +21,7 @@
 - Every biographical fact against my own knowledge and my transcript (grades and GPA kept private).
 - Project descriptions against the live sites (arhiteach.com, weplay.io) on 06.12.2026.
 - Each of the 11 review findings by reproduction before deciding (`05_ai_review.md`).
-- The hosted site over HTTPS in a real browser in all three languages and at 375 px (`06_deployment.md`, hosted rows in `tests.csv`).
+- The hosted site over HTTPS in a real browser in all three languages and at 375 px (`06_deployment.md`, hosted rows in `tests.csv`), and on my own iPhone in Safari (T-28). No second person tested it.
 
 ## Professional responsibility
 
