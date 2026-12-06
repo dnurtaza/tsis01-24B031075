@@ -18,12 +18,12 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#intro">
-        <img src="assets/img/favicon.svg" width="32" height="32" alt="DN" data-i18n-alt="a11y.avatar">
+        <img src="assets/img/favicon.svg" width="32" height="32" alt="Home" data-i18n-alt="nav.intro">
         <span class="brand-name" data-i18n="intro.name">Daniyal Nurtaza</span>
       </a>
 
       <nav class="main-nav" id="main-nav" aria-label="Main navigation" data-i18n-aria="a11y.nav">
-        <ul>
+        <ul role="list">
           <li><a href="#education" data-i18n="nav.education">Education</a></li>
           <li><a href="#subjects" data-i18n="nav.subjects">Subjects</a></li>
           <li><a href="#activities" data-i18n="nav.activities">Activities</a></li>
@@ -68,7 +68,7 @@
     <section id="education" class="section reveal" data-section="education" aria-labelledby="education-heading">
       <div class="container">
         <h2 id="education-heading" data-i18n="education.title">Education</h2>
-        <ol class="timeline">
+        <ol class="timeline" role="list">
           <li class="timeline-item">
             <p class="period" data-i18n="edu.kbtu.period">2024 — present</p>
             <h3 data-i18n="edu.kbtu.org">Kazakh-British Technical University (KBTU), Almaty</h3>
@@ -92,7 +92,7 @@
         <div class="semester-grid">
           <div class="semester">
             <h3 data-i18n="subj.sem1">2024–2025 · Fall</h3>
-            <ul class="subject-list">
+            <ul class="subject-list" role="list">
               <li><span class="code">CSCI1103</span> <strong data-i18n="subj.pp1.name">Programming Principles I</strong><span data-i18n="subj.pp1.desc">Programming fundamentals: variables, control flow, functions, basic algorithms.</span></li>
               <li><span class="code">INFT1101</span> <strong data-i18n="subj.ict.name">Information and Communication Technologies</strong><span data-i18n="subj.ict.desc">Computer systems, networks, the internet and digital tools.</span></li>
               <li><span class="code">MAT1245</span> <strong data-i18n="subj.calc1.name">Calculus 1</strong><span data-i18n="subj.calc1.desc">Limits, derivatives and their applications.</span></li>
@@ -103,7 +103,7 @@
           </div>
           <div class="semester">
             <h3 data-i18n="subj.sem2">2024–2025 · Spring</h3>
-            <ul class="subject-list">
+            <ul class="subject-list" role="list">
               <li><span class="code">CSCI1204</span> <strong data-i18n="subj.pp2.name">Programming Principles II</strong><span data-i18n="subj.pp2.desc">Continuation of programming principles: larger programs, object-oriented design, working with data.</span></li>
               <li><span class="code">CSCI1102</span> <strong data-i18n="subj.discrete.name">Discrete Structures</strong><span data-i18n="subj.discrete.desc">Logic, sets, combinatorics, graphs and proofs.</span></li>
               <li><span class="code">MAT1246</span> <strong data-i18n="subj.calc2.name">Calculus 2</strong><span data-i18n="subj.calc2.desc">Integrals, series and their applications.</span></li>
@@ -113,7 +113,7 @@
           </div>
           <div class="semester">
             <h3 data-i18n="subj.sem3">2025–2026 · Fall</h3>
-            <ul class="subject-list">
+            <ul class="subject-list" role="list">
               <li><span class="code">CSCI2105</span> <strong data-i18n="subj.ads.name">Algorithms and Data Structures</strong><span data-i18n="subj.ads.desc">Complexity analysis, sorting, searching, trees and graphs.</span></li>
               <li><span class="code">CSCI2104</span> <strong data-i18n="subj.db.name">Databases</strong><span data-i18n="subj.db.desc">Relational model, SQL, database design and normalization.</span></li>
               <li><span class="code">STAT2201</span> <strong data-i18n="subj.stat.name">Statistics</strong><span data-i18n="subj.stat.desc">Probability, descriptive statistics, estimation and hypothesis testing.</span></li>
@@ -123,10 +123,25 @@
             </ul>
           </div>
           <div class="semester">
-            <h3 data-i18n="subj.cur">2026–2027 · Current semester</h3>
-            <ul class="subject-list">
-              <li><strong data-i18n="subj.se.name">Software Engineering (AI-driven)</strong><span data-i18n="subj.se.desc">Requirements, UML, Agile, testing and AI-assisted development; team practice project Smart Campus.</span></li>
-              <li><strong data-i18n="subj.web.name">Web Development</strong><span data-i18n="subj.web.desc">HTML, CSS and JavaScript; building and publishing websites.</span></li>
+            <h3 data-i18n="subj.sem4">2025–2026 · Spring</h3>
+            <ul class="subject-list" role="list">
+              <li><span class="code">INFT2205</span> <strong data-i18n="subj.web.name">Web Development</strong><span data-i18n="subj.web.desc">HTML, CSS and JavaScript; building and publishing websites.</span></li>
+              <li><span class="code">CSCI3237</span> <strong data-i18n="subj.ml.name">Introduction to Machine Learning</strong><span data-i18n="subj.ml.desc">Core machine learning concepts: models, training and evaluation.</span></li>
+              <li><span class="code">CSCI2106</span> <strong data-i18n="subj.oop.name">Object-Oriented Programming and Design</strong><span data-i18n="subj.oop.desc">Classes, inheritance, polymorphism and object-oriented design.</span></li>
+              <li><span class="code">CSCI3114</span> <strong data-i18n="subj.os.name">Operating Systems and Systems Programming</strong><span data-i18n="subj.os.desc">Processes, memory, file systems and low-level programming.</span></li>
+              <li><span class="code">LAN1115</span> <strong data-i18n="subj.kaz2.name">General Kazakh 2 (A2)</strong><span data-i18n="subj.kaz2.desc">Kazakh language at level A2.</span></li>
+              <li><span class="code">PHE108</span> <strong data-i18n="subj.pe2.name">Physical Education</strong><span data-i18n="subj.pe2.desc">Sports and physical training.</span></li>
+            </ul>
+          </div>
+          <div class="semester">
+            <h3 data-i18n="subj.cur">2026–2027 · Fall (current)</h3>
+            <ul class="subject-list" role="list">
+              <li><span class="code">CSCI2208</span> <strong data-i18n="subj.tools.name">Software Development Tools</strong><span data-i18n="subj.tools.desc">Tools and practices of software development; team practice project Smart Campus.</span></li>
+              <li><span class="code">CSCI3115</span> <strong data-i18n="subj.arch.name">Computer Systems Architecture</strong><span data-i18n="subj.arch.desc">How processors, memory and input/output are organised.</span></li>
+              <li><span class="code">MATH2111</span> <strong data-i18n="subj.diffeq.name">Differential Equations</strong><span data-i18n="subj.diffeq.desc">Ordinary differential equations and their applications.</span></li>
+              <li><span class="code">CEEN2101</span> <strong data-i18n="subj.ee.name">Theoretical Foundations of Electrical Engineering 1</strong><span data-i18n="subj.ee.desc">Electric circuits analysis with laboratory work.</span></li>
+              <li><span class="code">INFT3230</span> <strong data-i18n="subj.audit.name">IT Audit</strong><span data-i18n="subj.audit.desc">Auditing information systems, controls and risks.</span></li>
+              <li><span class="code">HUM1102</span> <strong data-i18n="subj.phil.name">Philosophy</strong><span data-i18n="subj.phil.desc">Main questions and traditions of philosophy.</span></li>
             </ul>
           </div>
         </div>
@@ -140,21 +155,21 @@
         <div class="three-col">
           <div class="panel">
             <h3 data-i18n="act.hobbies">Hobbies</h3>
-            <ul class="tick-list">
+            <ul class="tick-list" role="list">
               <li data-i18n="act.hobby.guitar">Playing guitar</li>
               <li data-i18n="act.hobby.code">Programming</li>
             </ul>
           </div>
           <div class="panel">
             <h3 data-i18n="act.achievements">Achievements</h3>
-            <ul class="tick-list">
+            <ul class="tick-list" role="list">
               <li data-i18n="act.ach.work">Working as a programmer since age 14</li>
               <li data-i18n="act.ach.hack">3rd place at a hackathon (2023)</li>
             </ul>
           </div>
           <div class="panel">
             <h3 data-i18n="act.extra">Sports and extracurricular</h3>
-            <ul class="tick-list">
+            <ul class="tick-list" role="list">
               <li data-i18n="act.extra.volley">Volleyball</li>
               <li data-i18n="act.extra.basket">Basketball</li>
               <li data-i18n="act.extra.judo">Judo</li>
@@ -169,7 +184,7 @@
     <section id="projects" class="section section-alt reveal" data-section="projects" aria-labelledby="projects-heading">
       <div class="container">
         <h2 id="projects-heading" data-i18n="projects.title">Projects</h2>
-        <ul class="card-grid">
+        <ul class="card-grid" role="list">
           <li class="card project">
             <h3>weplay.io</h3>
             <p data-i18n="proj.weplay.desc">A web project I work on; the public site is currently a "coming soon" page.</p>
@@ -198,7 +213,7 @@
     <section id="plans" class="section reveal" data-section="plans" aria-labelledby="plans-heading">
       <div class="container">
         <h2 id="plans-heading" data-i18n="plans.title">Future plans</h2>
-        <ol class="plan-list">
+        <ol class="plan-list" role="list">
           <li data-i18n="plan.degree">Complete my bachelor's degree at KBTU</li>
           <li data-i18n="plan.abroad">Work abroad</li>
           <li data-i18n="plan.apartment">Buy an apartment after graduation</li>
@@ -214,7 +229,7 @@
         <div>
           <h2 id="contact-heading" data-i18n="contact.title">Contact</h2>
           <p data-i18n="contact.text">The fastest way to reach me is Telegram. Professional profiles are listed below.</p>
-          <ul class="link-list">
+          <ul class="link-list" role="list">
             <li><a href="https://t.me/dnurtaza" target="_blank" rel="noopener noreferrer">Telegram — @dnurtaza <span class="sr-only" data-i18n="a11y.ext">(opens in a new tab)</span></a></li>
             <li><a href="https://github.com/dnurtaza" target="_blank" rel="noopener noreferrer">GitHub — dnurtaza <span class="sr-only" data-i18n="a11y.ext">(opens in a new tab)</span></a></li>
             <li><a href="https://www.linkedin.com/in/dnurtaza" target="_blank" rel="noopener noreferrer">LinkedIn — dnurtaza <span class="sr-only" data-i18n="a11y.ext">(opens in a new tab)</span></a></li>

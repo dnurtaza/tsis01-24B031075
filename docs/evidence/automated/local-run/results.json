@@ -3,14 +3,14 @@
   "test_id": "T-01",
   "result": "PASS",
   "actual": "html lang=kk; title=Нұртаза Даниял — ҚБТУ студенті және бағдарламашы",
-  "evidence": "/tmp/run2/desktop-kk.png",
+  "evidence": "/tmp/run3/desktop-kk.png",
   "date": "2026-12-06"
  },
  {
   "test_id": "T-02",
   "result": "PASS",
   "actual": "{'ru': ('ru', 'Даниял Нуртаза — студент КБТУ и разработчик'), 'en': ('en', 'Daniyal Nurtaza — KBTU student and software developer')}; missing keys={'kk': [], 'ru': [], 'en': []}",
-  "evidence": "/tmp/run2/desktop-ru.png",
+  "evidence": "/tmp/run3/desktop-ru.png",
   "date": "2026-12-06"
  },
  {
@@ -65,7 +65,7 @@
  {
   "test_id": "T-10",
   "result": "PASS",
-  "actual": "{\"kk\": [\"DN монограммасы — Нұртаза Даниял\", \"DN монограммасы — Нұртаза Даниял\"], \"ru\": [\"Монограмма DN — Даниял Нуртаза\", \"Монограмма DN — Даниял Нуртаза\"], \"en\": [\"Monogram DN — Daniyal Nurtaza\", \"Monogram DN — Daniyal Nurtaza\"]}",
+  "actual": "{\"kk\": [\"Басты бет\", \"DN монограммасы — Нұртаза Даниял\"], \"ru\": [\"Главная\", \"Монограмма DN — Даниял Нуртаза\"], \"en\": [\"Home\", \"Monogram DN — Daniyal Nurtaza\"]}",
   "evidence": "",
   "date": "2026-12-06"
  },
@@ -98,17 +98,38 @@
   "date": "2026-12-06"
  },
  {
+  "test_id": "T-18",
+  "result": "PASS",
+  "actual": "i18n.js 404 -> h1='Daniyal Nurtaza', title='Daniyal Nurtaza — KBTU student and software developer'",
+  "evidence": "",
+  "date": "2026-12-06"
+ },
+ {
+  "test_id": "T-19",
+  "result": "PASS",
+  "actual": "opacity samples every 25 ms after entry: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]",
+  "evidence": "",
+  "date": "2026-12-06"
+ },
+ {
+  "test_id": "T-20",
+  "result": "PASS",
+  "actual": "404 skip links=1; .lang-switch overflow=visible",
+  "evidence": "",
+  "date": "2026-12-06"
+ },
+ {
   "test_id": "T-15",
   "result": "PASS",
   "actual": "scrollWidth vs innerWidth: {'kk': [375, 375], 'ru': [375, 375], 'en': [375, 375]}",
-  "evidence": "/tmp/run2/mobile-kk.png",
+  "evidence": "/tmp/run3/mobile-kk.png",
   "date": "2026-12-06"
  },
  {
   "test_id": "T-16",
   "result": "PASS",
   "actual": "menu opened=True; closed after tap=True; projects in view=True; lang buttons visible=True",
-  "evidence": "/tmp/run2/mobile-menu-open.png",
+  "evidence": "/tmp/run3/mobile-menu-open.png",
   "date": "2026-12-06"
  }
 ]

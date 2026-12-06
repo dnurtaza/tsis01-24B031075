@@ -10,12 +10,17 @@
   var STORAGE_KEY = "site-lang";
   var dict = window.I18N || {};
 
+  // Returns the string for a key, falling back to English; null when the key is
+  // unknown so callers keep the existing (English) text instead of blanking it.
   function t(lang, key) {
-    var table = dict[lang] || dict.en || {};
+    var table = dict[lang] || {};
     if (Object.prototype.hasOwnProperty.call(table, key)) return table[key];
-    // Fallback to English so a missing key never shows an empty element.
-    return (dict.en && dict.en[key]) || "";
+    if (dict.en && Object.prototype.hasOwnProperty.call(dict.en, key)) return dict.en[key];
+    return null;
   }
+
+  function setText(el, value) { if (value !== null) el.textContent = value; }
+  function setAttr(el, name, value) { if (value !== null) el.setAttribute(name, value); }
 
   function readStoredLang() {
     try { return window.localStorage.getItem(STORAGE_KEY); } catch (e) { return null; }
@@ -40,24 +45,26 @@
 
   function applyLang(lang) {
     if (SUPPORTED.indexOf(lang) === -1) lang = "en";
+    if (!window.I18N) return; // dictionary failed to load: keep the English fallback
     currentLang = lang;
     document.documentElement.setAttribute("lang", lang);
 
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
-      el.textContent = t(lang, el.getAttribute("data-i18n"));
+      setText(el, t(lang, el.getAttribute("data-i18n")));
     });
     document.querySelectorAll("[data-i18n-alt]").forEach(function (el) {
-      el.setAttribute("alt", t(lang, el.getAttribute("data-i18n-alt")));
+      setAttr(el, "alt", t(lang, el.getAttribute("data-i18n-alt")));
     });
     document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
-      el.setAttribute("aria-label", t(lang, el.getAttribute("data-i18n-aria")));
+      setAttr(el, "aria-label", t(lang, el.getAttribute("data-i18n-aria")));
     });
 
     var titleKey = document.body.getAttribute("data-title-key") || "meta.title";
     var descKey = document.body.getAttribute("data-desc-key") || "meta.description";
-    document.title = t(lang, titleKey);
+    var title = t(lang, titleKey);
+    if (title !== null) document.title = title;
     var desc = document.querySelector('meta[name="description"]');
-    if (desc) desc.setAttribute("content", t(lang, descKey));
+    if (desc) setAttr(desc, "content", t(lang, descKey));
 
     document.querySelectorAll(".lang-btn").forEach(function (btn) {
       btn.setAttribute("aria-pressed", btn.getAttribute("data-lang") === lang ? "true" : "false");
@@ -65,7 +72,7 @@
 
     // Re-translate any visible validation messages.
     document.querySelectorAll(".field-error[data-err-key]").forEach(function (el) {
-      el.textContent = t(lang, el.getAttribute("data-err-key"));
+      setText(el, t(lang, el.getAttribute("data-err-key")));
     });
   }
 
@@ -135,7 +142,7 @@
     function setError(input, errEl, key) {
       if (key) {
         errEl.setAttribute("data-err-key", key);
-        errEl.textContent = t(currentLang, key);
+        errEl.textContent = t(currentLang, key) || "";
         input.setAttribute("aria-invalid", "true");
       } else {
         errEl.removeAttribute("data-err-key");
@@ -160,7 +167,7 @@
       if (msgBad) { msgInput.focus(); return; }
 
       // Text only — never inserted as HTML, so no markup injection is possible.
-      var text = t(currentLang, "form.greeting") + " " + name + ".\n\n" + msg;
+      var text = (t(currentLang, "form.greeting") || "Hello!") + " " + name + ".\n\n" + msg;
 
       function manual() {
         status.textContent = t(currentLang, "form.okManual");
@@ -169,12 +176,16 @@
         output.select();
       }
 
+      // Start the clipboard write while this document still has focus, then open
+      // Telegram in the same click handler (keeps the user activation for the popup).
+      var copy = (navigator.clipboard && window.isSecureContext)
+        ? navigator.clipboard.writeText(text) : null;
       // "noopener" in the features string makes window.open return null,
       // so the opener link is cut manually to keep popup-blocker detection.
       var tg = window.open("https://t.me/dnurtaza", "_blank");
       if (tg) { try { tg.opener = null; } catch (err) { /* ignore */ } }
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(function () {
+      if (copy) {
+        copy.then(function () {
           status.textContent = t(currentLang, "form.ok");
           if (!tg) manual();
         }, manual);

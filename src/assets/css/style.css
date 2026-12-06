@@ -71,6 +71,7 @@ ul, ol { margin: 0; padding: 0; }
 /* ===== Header ===== */
 .site-header {
   position: sticky; top: 0; z-index: 50;
+  background: var(--bg); /* fallback for browsers without color-mix() */
   background: color-mix(in srgb, var(--bg) 88%, transparent);
   backdrop-filter: saturate(160%) blur(10px);
   -webkit-backdrop-filter: saturate(160%) blur(10px);
@@ -90,7 +91,9 @@ ul, ol { margin: 0; padding: 0; }
 .main-nav a:hover { color: var(--text); background: var(--bg-alt); }
 
 .header-tools { display: flex; align-items: center; gap: 8px; flex: none; }
-.lang-switch { display: flex; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+.lang-switch { display: flex; border: 1px solid var(--border); border-radius: 10px; }
+.lang-btn:first-child { border-radius: 9px 0 0 9px; }
+.lang-btn:last-child { border-radius: 0 9px 9px 0; }
 .lang-btn {
   font: inherit; font-size: .85rem; font-weight: 600;
   min-width: 40px; min-height: 36px; padding: 0 8px;
@@ -212,6 +215,26 @@ ul, ol { margin: 0; padding: 0; }
   transform: translateY(-50%); font-weight: 700; color: var(--accent);
 }
 
+/* ===== Subjects by semester ===== */
+.semester-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 16px; }
+.semester { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+.semester h3 { color: var(--accent); font-size: 1rem; }
+.subject-list { list-style: none; display: grid; gap: 10px; }
+.subject-list li { display: grid; grid-template-columns: 5.6rem 1fr; column-gap: 10px; }
+.subject-list strong { grid-column: 2; }
+.subject-list span[data-i18n] { grid-column: 2; color: var(--muted); font-size: .94rem; }
+.subject-list .code {
+  grid-column: 1; grid-row: 1 / span 2; align-self: start; justify-self: start;
+  font: 600 .75rem/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: var(--accent-soft); color: var(--accent-strong); padding: 1px 6px; border-radius: 6px;
+}
+.subject-list li:not(:has(.code)) strong, .subject-list li:not(:has(.code)) span { grid-column: 1 / -1; }
+@media (max-width: 480px) {
+  .subject-list li { grid-template-columns: 1fr; }
+  .subject-list .code { grid-row: auto; margin-bottom: 2px; }
+  .subject-list strong, .subject-list span[data-i18n] { grid-column: 1; }
+}
+
 /* ===== Contact ===== */
 .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 56px); align-items: start; }
 @media (max-width: 800px) { .contact-grid { grid-template-columns: 1fr; } }
@@ -246,31 +269,14 @@ ul, ol { margin: 0; padding: 0; }
 
 /* ===== Motion ===== */
 @keyframes float-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+/* Sections are already visible when they enter the viewport: move only, never fade (R-06). */
+@keyframes rise-in { from { transform: translateY(14px); } to { transform: none; } }
 /* Content is never hidden by default: the animation only plays once a section
    enters the viewport, so full-page screenshots, print and no-JS show everything. */
-.js-reveal .reveal.visible { animation: float-in .6s ease-out both; }
+.js-reveal .reveal.visible { animation: rise-in .6s ease-out both; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
-/* ===== Subjects by semester ===== */
-.semester-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 16px; }
-.semester { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
-.semester h3 { color: var(--accent); font-size: 1rem; text-transform: none; }
-.subject-list { list-style: none; display: grid; gap: 10px; }
-.subject-list li { display: grid; grid-template-columns: 5.6rem 1fr; column-gap: 10px; }
-.subject-list strong { grid-column: 2; }
-.subject-list span[data-i18n] { grid-column: 2; color: var(--muted); font-size: .94rem; }
-.subject-list .code {
-  grid-column: 1; grid-row: 1 / span 2; align-self: start; justify-self: start;
-  font: 600 .75rem/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  background: var(--accent-soft); color: var(--accent-strong); padding: 1px 6px; border-radius: 6px;
-}
-.subject-list li:not(:has(.code)) strong, .subject-list li:not(:has(.code)) span { grid-column: 1 / -1; }
-@media (max-width: 480px) {
-  .subject-list li { grid-template-columns: 1fr; }
-  .subject-list .code { grid-row: auto; margin-bottom: 2px; }
-  .subject-list strong, .subject-list span[data-i18n] { grid-column: 1; }
-}

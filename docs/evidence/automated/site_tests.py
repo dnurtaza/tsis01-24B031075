@@ -190,6 +190,31 @@ with sync_playwright() as p:
     record("T-14", ok, f"unknown URL status={status}; 404.html lang switch -> {page2.get_attribute('html','lang')}; title={page2.title()}")
     ctx.close()
 
+    # T-18 (review R-01): if i18n.js fails to load, English fallback stays visible
+    ctx = browser.new_context(viewport={"width": 1366, "height": 900})
+    pg = ctx.new_page()
+    pg.route("**/i18n.js", lambda r: r.fulfill(status=404, body=""))
+    pg.goto(BASE + "/?lang=kk")
+    pg.wait_for_load_state("networkidle")
+    h1, ttl = pg.text_content("h1"), pg.title()
+    record("T-18", h1.strip() != "" and ttl.strip() != "", f"i18n.js 404 -> h1='{h1}', title='{ttl}'")
+    # T-19 (review R-06): a section never drops below full opacity when revealed
+    pg.unroute("**/i18n.js")
+    pg.goto(BASE + "/?lang=en")
+    pg.wait_for_load_state("networkidle")
+    pg.evaluate("document.getElementById('plans').scrollIntoView({behavior:'instant'})")
+    samples = pg.evaluate("""async () => { const e = document.getElementById('plans'); const o = [];
+        for (let i = 0; i < 12; i++) { o.push(parseFloat(getComputedStyle(e).opacity)); await new Promise(r => setTimeout(r, 25)); }
+        return o; }""")
+    record("T-19", min(samples) == 1.0, f"opacity samples every 25 ms after entry: {samples}")
+    # T-20 (review R-02/R-04): 404 page has a skip link; language switch no longer clips focus
+    pg.goto(BASE + "/404.html")
+    skip = pg.locator(".skip-link").count()
+    pg.goto(BASE + "/?lang=en")
+    ov = pg.eval_on_selector(".lang-switch", "e => getComputedStyle(e).overflow")
+    record("T-20", skip == 1 and ov == "visible", f"404 skip links={skip}; .lang-switch overflow={ov}")
+    ctx.close()
+
     # ---------- Mobile 375 px ----------
     ctx = browser.new_context(viewport={"width": 375, "height": 812}, device_scale_factor=2,
                               is_mobile=True, has_touch=True)
