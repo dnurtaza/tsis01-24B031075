@@ -1,2 +1,3 @@
-Repository: https://github.com/
-Vibe platform project: https://
+Repository: https://github.com/dnurtaza/tsis01-24b031075
+Release tag: v1.0
+Vibe platform: Claude (claude.ai) — the chat is private; there is no public share link. Exact prompts and complete responses are in ai/exchange-NN.md and submission/03_AI_Evidence.pdf.

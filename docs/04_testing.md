@@ -1,10 +1,63 @@
 # Testing, security and quality
 
+Traceability: every acceptance criterion AC-01…AC-12 in [`requirements.csv`](requirements.csv) is mapped to at least one executed test in [`tests.csv`](tests.csv).
+
+| AC | Tests |
+| --- | --- |
+| AC-01 kk/ru/en switching, `<html lang>` | T-01, T-02, T-17 |
+| AC-02 persistence after reload | T-03 |
+| AC-03 education via navigation | T-04 |
+| AC-04 375 px, no horizontal scroll | T-15 |
+| AC-05 mobile menu | T-16 |
+| AC-06 HTTPS links, `noopener` | T-06 |
+| AC-07 form validation messages | T-07 |
+| AC-08 form hand-off to Telegram | T-08 |
+| AC-09 skip link | T-09 |
+| AC-10 translated alt text | T-10 |
+| AC-11 privacy statement | T-11 |
+| AC-12 404 page | T-14 |
+| (no AC) markers/meta, axe-core, console/HTTP errors | T-05, T-12, T-13 |
+
 ## Automated checks
+
+Tool: [`evidence/automated/site_tests.py`](evidence/automated/site_tests.py) — Playwright (Chromium / Google Chrome) driving a real browser at 1366×900 (desktop) and 375×812 (mobile, touch, DPR 2), plus **axe-core 4.14.1** with WCAG 2.0/2.1 A + AA rules.
+
+| Run | Target | Date | Result | Evidence |
+| --- | --- | --- | --- | --- |
+| Local run 1 | `python3 -m http.server` on `src/` | 2026-12-06 | 15/16 PASS — T-08 FAIL (test defect D-02) | console output in exchange log |
+| Local run 2 | same, after D-02 fix | 2026-12-06 | 16/16 PASS | `evidence/automated/local-run/results.json` |
+| Local run 3 | same, after subjects rework (exchange 03) | 2026-12-06 | 16/16 PASS | `evidence/automated/local-run/` (screenshots + results.json) |
+
+Static checks performed in addition:
+
+- `node` loads `i18n.js` and confirms 121 keys in each of kk / ru / en (same key set).
+- All `.svg` files parse as XML; `submission.json` parses as JSON.
+- Page weight: 57 KB for HTML + CSS + JS + images before the subjects rework, 70 KB after (NFR-06 < 100 KB).
+- `git grep -i -E 'http://|password|token|\+7|@gmail' -- src/` → 3 matches, all harmless: the CSS comment "Design tokens" and the SVG `xmlns="http://www.w3.org/2000/svg"` namespace identifiers (not network requests).
 
 ## Manual user testing
 
+Pending — filled in after the hosted version is tested with another person (see the instructions in the README "How to run" section and the checklist below).
+
+Checklist given to the tester: open the site on a phone; switch KK → RU → EN; open the menu and go to Projects; submit the contact form empty, then filled; report anything confusing or wrong.
+
 ## Defects and corrections
+
+| ID | Found by | Description | Severity | Fix | Commit | Retest |
+| --- | --- | --- | --- | --- | --- | --- |
+| D-01 | Full-page screenshot review (T-17) | Sections below the fold had `opacity: 0` until the IntersectionObserver fired, so full-page captures, print and slow devices showed empty areas | High (content invisible to graders/screenshots) | Animation now plays only when a section enters the viewport; content is never hidden by default | `a49e7b9` | T-17 PASS |
+| D-02 | Automated run 1 (T-08) | Test read the popup's final URL; the test machine cannot reach t.me, so it saw `chrome-error://` | Low (test defect, not a site defect) | Test now checks the URL the popup requested | `97dd974` | T-08 PASS |
+| D-03 | Visual review after exchange 03 | Course codes in the subjects list were misaligned (auto-sized grid column) | Low | Fixed `5.6rem` code column; single column under 480 px | `d45dd0b` | T-15 PASS, screenshots |
+| D-04 | Author review (exchange 02/03) | AI draft subject list contained courses not in my study plan (law, circuits) | High (false claim) | Replaced with the 17 courses from my KBTU transcript | `d45dd0b` | T-02 PASS, manual check |
 
 ## HTTPS, input validation, secrets, authentication, failure handling, backup
 
+| Area | Implementation | Verification |
+| --- | --- | --- |
+| HTTPS | InfinityFree free SSL certificate; `.htaccess` 301-redirects HTTP → HTTPS (checks `HTTPS` and `X-Forwarded-Proto`); no `http://` assets or links | T-06; hosted checks in `06_deployment.md` |
+| Input validation | Name 2–60 chars, message 10–1000 chars, `maxlength` on inputs, `aria-invalid` + translated errors; composed message handled as plain text (`textContent` / `value`), never `innerHTML` | T-07, T-08 (`<b>Tester</b>` input produced no `<b>` element) |
+| Secrets | No API keys, passwords or test logins anywhere; no server code; hosting and GitHub passwords never typed into the AI chat | `git grep` check; review |
+| Authentication | Not implemented (`has_auth: false`); no private area, so no private content is published | Scope decision in `01_requirements.md` |
+| Graceful failure | No-JS → English content still readable; missing key → English fallback; blocked `localStorage` → `try/catch`; blocked popup or clipboard → text shown for manual copy; custom 404 page; `Options -Indexes` | T-13, T-14, code review |
+| Privacy | No cookies, analytics, third-party requests; only `localStorage["site-lang"]` | T-11, T-13 (network log) |
+| Backup | Full source and history in GitHub, release tag `v1.0`; `src/` is uploaded 1:1, so the hosted site can be restored from the tag at any time | `06_deployment.md` |

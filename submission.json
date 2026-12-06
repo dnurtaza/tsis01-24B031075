@@ -1,11 +1,11 @@
 {
-  "student_id": "",
-  "full_name": "",
-  "group": "",
-  "site_url": "https://",
-  "repo_url": "https://github.com/",
+  "student_id": "24B031075",
+  "full_name": "Nurtaza Daniyal",
+  "group": "Tue, 16 - 19",
+  "site_url": "https://24b031075.fast-page.org",
+  "repo_url": "https://github.com/dnurtaza/tsis01-24b031075",
   "release_tag": "v1.0",
-  "vibe_platform": "",
+  "vibe_platform": "Claude",
   "vibe_project_url": "",
   "languages": [
     "kk",
@@ -13,5 +13,9 @@
     "en"
   ],
   "has_auth": false,
-  "known_limitations": []
+  "known_limitations": [
+    "Kazakh and Russian versions depend on JavaScript; without JavaScript the page shows the English fallback text",
+    "The contact form does not deliver messages itself: it copies the text and opens Telegram, so the visitor needs Telegram",
+    "Free InfinityFree hosting: no uptime guarantee, daily hit limits and a possible security check page for some automated clients"
+  ]
 }
