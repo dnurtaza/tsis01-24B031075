@@ -1,0 +1,114 @@
+[
+ {
+  "test_id": "T-01",
+  "result": "PASS",
+  "actual": "html lang=kk; title=Нұртаза Даниял — ҚБТУ студенті және бағдарламашы",
+  "evidence": "/tmp/run1/desktop-kk.png",
+  "date": "2026-12-06"
+ },
+ {
+  "test_id": "T-02",
+  "result": "PASS",
+  "actual": "{'ru': ('ru', 'Даниял Нуртаза — студент КБТУ и разработчик'), 'en': ('en', 'Daniyal Nurtaza — KBTU student and software developer')}; missing keys={'kk': [], 'ru': [], 'en': []}",
+  "evidence": "/tmp/run1/desktop-ru.png",
+  "date": "2026-12-06"
+ },
+ {
+  "test_id": "T-03",
+  "result": "PASS",
+  "actual": "after reload html lang=ru; url=http://localhost:8765/?lang=ru",
+  "evidence": "",
+  "date": "2026-12-06"
+ },
+ {
+  "test_id": "T-04",
+  "result": "PASS",
+  "actual": "education text found=True; section in viewport=True",
+  "evidence": "",
+  "date": "2026-12-06"
+ },
+ {
+  "test_id": "T-05",
+  "result": "PASS",
+  "actual": "missing sections=[]; charset=utf-8; viewport tags=1",
+  "evidence": "",
+  "date": "2026-12-06"
+ },
+ {
+  "test_id": "T-06",
+  "result": "PASS",
+  "actual": "8 external links; non-https or missing noopener=[]; http assets=[]",
+  "evidence": "",
+  "date": "2026-12-06"
+ },
+ {
+  "test_id": "T-07",
+  "result": "PASS",
+  "actual": "en='Please enter your name (2–60 characters).'; kk='Атыңызды енгізіңіз (2–60 таңба).'; message err='Хабарлама жазыңыз (10–1000 таңба).'; aria-invalid=true",
+  "evidence": "",
+  "date": "2026-12-06"
+ },
+ {
+  "test_id": "T-08",
+  "result": "PASS",
+  "actual": "popup=https://t.me/dnurtaza; status='Message copied. Telegram is opening in a new tab — paste it into the chat.'; injected <b> elements=0",
+  "evidence": "",
+  "date": "2026-12-06"
+ },
+ {
+  "test_id": "T-09",
+  "result": "PASS",
+  "actual": "focused=['skip-link', '#main']; skip link y=12",
+  "evidence": "",
+  "date": "2026-12-06"
+ },
+ {
+  "test_id": "T-10",
+  "result": "PASS",
+  "actual": "{\"kk\": [\"DN монограммасы — Нұртаза Даниял\", \"DN монограммасы — Нұртаза Даниял\"], \"ru\": [\"Монограмма DN — Даниял Нуртаза\", \"Монограмма DN — Даниял Нуртаза\"], \"en\": [\"Monogram DN — Daniyal Nurtaza\", \"Monogram DN — Daniyal Nurtaza\"]}",
+  "evidence": "",
+  "date": "2026-12-06"
+ },
+ {
+  "test_id": "T-11",
+  "result": "PASS",
+  "actual": "privacy text mentions localStorage: {'kk': True, 'ru': True, 'en': True}",
+  "evidence": "",
+  "date": "2026-12-06"
+ },
+ {
+  "test_id": "T-12",
+  "result": "PASS",
+  "actual": "axe violations: {\"kk\": [], \"ru\": [], \"en\": []}",
+  "evidence": "",
+  "date": "2026-12-06"
+ },
+ {
+  "test_id": "T-13",
+  "result": "PASS",
+  "actual": "console errors=[]; HTTP >= 400=[]",
+  "evidence": "",
+  "date": "2026-12-06"
+ },
+ {
+  "test_id": "T-14",
+  "result": "PASS",
+  "actual": "unknown URL status=404; 404.html lang switch -> ru; title=Страница не найдена",
+  "evidence": "",
+  "date": "2026-12-06"
+ },
+ {
+  "test_id": "T-15",
+  "result": "PASS",
+  "actual": "scrollWidth vs innerWidth: {'kk': [375, 375], 'ru': [375, 375], 'en': [375, 375]}",
+  "evidence": "/tmp/run1/mobile-kk.png",
+  "date": "2026-12-06"
+ },
+ {
+  "test_id": "T-16",
+  "result": "PASS",
+  "actual": "menu opened=True; closed after tap=True; projects in view=True; lang buttons visible=True",
+  "evidence": "/tmp/run1/mobile-menu-open.png",
+  "date": "2026-12-06"
+ }
+]
