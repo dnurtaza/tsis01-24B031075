@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daniyal Nurtaza — KBTU student and software developer</title>
+  <meta name="description" content="Personal website of Daniyal Nurtaza: education at KBTU, subjects, projects, activities and future plans.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/i18n.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#intro">
+        <img src="assets/img/favicon.svg" width="32" height="32" alt="DN" data-i18n-alt="a11y.avatar">
+        <span class="brand-name" data-i18n="intro.name">Daniyal Nurtaza</span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation" data-i18n-aria="a11y.nav">
+        <ul>
+          <li><a href="#education" data-i18n="nav.education">Education</a></li>
+          <li><a href="#subjects" data-i18n="nav.subjects">Subjects</a></li>
+          <li><a href="#activities" data-i18n="nav.activities">Activities</a></li>
+          <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+          <li><a href="#plans" data-i18n="nav.plans">Plans</a></li>
+          <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-tools">
+        <div class="lang-switch" role="group" aria-label="Choose language" data-i18n-aria="a11y.langGroup">
+          <button type="button" class="lang-btn" data-lang="kk" data-testid="lang-kk" lang="kk" aria-pressed="false">KK</button>
+          <button type="button" class="lang-btn" data-lang="ru" data-testid="lang-ru" lang="ru" aria-pressed="false">RU</button>
+          <button type="button" class="lang-btn" data-lang="en" data-testid="lang-en" lang="en" aria-pressed="true">EN</button>
+        </div>
+        <button type="button" class="menu-btn" data-testid="menu" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation menu" data-i18n-aria="a11y.menu">
+          <span class="menu-bar" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Intro -->
+    <section id="intro" class="hero" data-section="intro" aria-labelledby="intro-heading">
+      <div class="container hero-inner">
+        <img class="avatar" src="assets/img/avatar.svg" width="160" height="160" alt="Monogram DN — Daniyal Nurtaza" data-i18n-alt="a11y.avatar">
+        <div class="hero-text">
+          <p class="eyebrow" data-i18n="intro.hello">Hi, I'm</p>
+          <h1 id="intro-heading" data-i18n="intro.name">Daniyal Nurtaza</h1>
+          <p class="role" data-i18n="intro.role">Computer Systems and Software student at KBTU · software developer</p>
+          <p class="lead" data-i18n="intro.text">I study at Kazakh-British Technical University and have been working as a programmer since I was 14. This site is a short overview of my education, subjects, projects, activities and plans.</p>
+          <div class="cta">
+            <a class="btn btn-primary" href="#projects" data-i18n="intro.cta1">See my projects</a>
+            <a class="btn btn-ghost" href="#contact" data-i18n="intro.cta2">Contact me</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education" class="section reveal" data-section="education" aria-labelledby="education-heading">
+      <div class="container">
+        <h2 id="education-heading" data-i18n="education.title">Education</h2>
+        <ol class="timeline">
+          <li class="timeline-item">
+            <p class="period" data-i18n="edu.kbtu.period">2024 — present</p>
+            <h3 data-i18n="edu.kbtu.org">Kazakh-British Technical University (KBTU), Almaty</h3>
+            <p data-i18n="edu.kbtu.school">School of Information Technology and Engineering (SITE)</p>
+            <p data-i18n="edu.kbtu.major">Major: Computer Systems and Software (CSS), Bachelor's degree</p>
+          </li>
+          <li class="timeline-item">
+            <p class="period" data-i18n="edu.school.period">Before 2024</p>
+            <h3 data-i18n="edu.school.org">Gymnasium No. 3 for Gifted Children, Pavlodar</h3>
+            <p data-i18n="edu.school.desc">Secondary education before university.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Subjects -->
+    <section id="subjects" class="section section-alt reveal" data-section="subjects" aria-labelledby="subjects-heading">
+      <div class="container">
+        <h2 id="subjects-heading" data-i18n="subjects.title">Subjects and learning portfolio</h2>
+        <p class="section-note" data-i18n="subjects.note">Selected courses I have studied or am finishing this semester.</p>
+        <ul class="card-grid">
+          <li class="card"><h3 data-i18n="subj.se.name">Software Engineering (AI-driven)</h3><p data-i18n="subj.se.desc">Requirements, UML, Agile, testing and AI-assisted development; team practice project Smart Campus.</p></li>
+          <li class="card"><h3 data-i18n="subj.web.name">Web Development</h3><p data-i18n="subj.web.desc">HTML, CSS and JavaScript; building and publishing websites.</p></li>
+          <li class="card"><h3 data-i18n="subj.circ.name">Electric Circuits (lab)</h3><p data-i18n="subj.circ.desc">RC circuit measurements with NI ELVIS III and simulation in NI Multisim.</p></li>
+          <li class="card"><h3 data-i18n="subj.pol.name">Political Science</h3><p data-i18n="subj.pol.desc">Political systems, power and institutions.</p></li>
+          <li class="card"><h3 data-i18n="subj.tgp.name">Theory of State and Law</h3><p data-i18n="subj.tgp.desc">Core concepts of the state, law and legal systems.</p></li>
+          <li class="card"><h3 data-i18n="subj.hist.name">History of State and Law of Foreign Countries</h3><p data-i18n="subj.hist.desc">How state and legal institutions developed in other countries.</p></li>
+          <li class="card"><h3 data-i18n="subj.rhet.name">Legal Rhetoric</h3><p data-i18n="subj.rhet.desc">Structure and delivery of persuasive legal speech.</p></li>
+          <li class="card"><h3 data-i18n="subj.lang.name">English and Kazakh</h3><p data-i18n="subj.lang.desc">Academic and professional communication.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Activities -->
+    <section id="activities" class="section reveal" data-section="activities" aria-labelledby="activities-heading">
+      <div class="container">
+        <h2 id="activities-heading" data-i18n="activities.title">Hobbies, achievements and activities</h2>
+        <div class="three-col">
+          <div class="panel">
+            <h3 data-i18n="act.hobbies">Hobbies</h3>
+            <ul class="tick-list">
+              <li data-i18n="act.hobby.guitar">Playing guitar</li>
+              <li data-i18n="act.hobby.code">Programming</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3 data-i18n="act.achievements">Achievements</h3>
+            <ul class="tick-list">
+              <li data-i18n="act.ach.work">Working as a programmer since age 14</li>
+              <li data-i18n="act.ach.hack">3rd place at a hackathon (2023)</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3 data-i18n="act.extra">Sports and extracurricular</h3>
+            <ul class="tick-list">
+              <li data-i18n="act.extra.volley">Volleyball</li>
+              <li data-i18n="act.extra.basket">Basketball</li>
+              <li data-i18n="act.extra.judo">Judo</li>
+              <li data-i18n="act.extra.hack">Hackathons</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="section section-alt reveal" data-section="projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <h2 id="projects-heading" data-i18n="projects.title">Projects</h2>
+        <ul class="card-grid">
+          <li class="card project">
+            <h3>weplay.io</h3>
+            <p data-i18n="proj.weplay.desc">A web project I work on; the public site is currently a "coming soon" page.</p>
+            <a class="card-link" href="https://weplay.io" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.link.site">Visit site</span> <span class="sr-only" data-i18n="a11y.ext">(opens in a new tab)</span></a>
+          </li>
+          <li class="card project">
+            <h3>ARHI.TEACH</h3>
+            <p data-i18n="proj.arhi.desc">Website of ARHI.TEACH, an online school of architecture, interior design and 3D visualization.</p>
+            <a class="card-link" href="https://arhiteach.com/" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.link.site">Visit site</span> <span class="sr-only" data-i18n="a11y.ext">(opens in a new tab)</span></a>
+          </li>
+          <li class="card project">
+            <h3 data-i18n="proj.sc.name">Smart Campus</h3>
+            <p data-i18n="proj.sc.desc">Room-availability and booking web app built in the Software Engineering course practices (team work, GitHub workflow).</p>
+            <a class="card-link" href="https://github.com/dnurtaza" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.link.github">GitHub profile</span> <span class="sr-only" data-i18n="a11y.ext">(opens in a new tab)</span></a>
+          </li>
+          <li class="card project">
+            <h3 data-i18n="proj.site.name">This website</h3>
+            <p data-i18n="proj.site.desc">Trilingual personal site built through a documented vibe-coding workflow (TSIS #01).</p>
+            <a class="card-link" href="https://github.com/dnurtaza/tsis01-24B031075" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.link.repo">Source code</span> <span class="sr-only" data-i18n="a11y.ext">(opens in a new tab)</span></a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Plans -->
+    <section id="plans" class="section reveal" data-section="plans" aria-labelledby="plans-heading">
+      <div class="container">
+        <h2 id="plans-heading" data-i18n="plans.title">Future plans</h2>
+        <ol class="plan-list">
+          <li data-i18n="plan.degree">Complete my bachelor's degree at KBTU</li>
+          <li data-i18n="plan.abroad">Work abroad</li>
+          <li data-i18n="plan.apartment">Buy an apartment after graduation</li>
+          <li data-i18n="plan.parents">Buy a house for my parents</li>
+          <li data-i18n="plan.fitness">Reach my dream physique</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section section-alt reveal" data-section="contact" aria-labelledby="contact-heading">
+      <div class="container contact-grid">
+        <div>
+          <h2 id="contact-heading" data-i18n="contact.title">Contact</h2>
+          <p data-i18n="contact.text">The fastest way to reach me is Telegram. Professional profiles are listed below.</p>
+          <ul class="link-list">
+            <li><a href="https://t.me/dnurtaza" target="_blank" rel="noopener noreferrer">Telegram — @dnurtaza <span class="sr-only" data-i18n="a11y.ext">(opens in a new tab)</span></a></li>
+            <li><a href="https://github.com/dnurtaza" target="_blank" rel="noopener noreferrer">GitHub — dnurtaza <span class="sr-only" data-i18n="a11y.ext">(opens in a new tab)</span></a></li>
+            <li><a href="https://www.linkedin.com/in/dnurtaza" target="_blank" rel="noopener noreferrer">LinkedIn — dnurtaza <span class="sr-only" data-i18n="a11y.ext">(opens in a new tab)</span></a></li>
+            <li><a href="https://www.instagram.com/nurtaza_daniyal/" target="_blank" rel="noopener noreferrer">Instagram — @nurtaza_daniyal <span class="sr-only" data-i18n="a11y.ext">(opens in a new tab)</span></a></li>
+          </ul>
+        </div>
+
+        <form class="contact-form" id="contact-form" novalidate>
+          <h3 data-i18n="form.title">Write me a message</h3>
+          <p class="form-hint" id="form-hint" data-i18n="form.hint">The form does not send data to a server: it checks your message, copies it, and opens my Telegram chat so you can paste it.</p>
+          <div class="field">
+            <label for="cf-name" data-i18n="form.name">Your name</label>
+            <input id="cf-name" name="name" type="text" autocomplete="name" maxlength="60" aria-describedby="cf-name-err form-hint">
+            <p class="field-error" id="cf-name-err" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="cf-message" data-i18n="form.message">Message</label>
+            <textarea id="cf-message" name="message" rows="5" maxlength="1000" aria-describedby="cf-message-err"></textarea>
+            <p class="field-error" id="cf-message-err" aria-live="polite"></p>
+          </div>
+          <button type="submit" class="btn btn-primary" data-i18n="form.submit">Copy and open Telegram</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          <textarea class="form-output" id="form-output" rows="4" readonly hidden aria-labelledby="form-status"></textarea>
+        </form>
+      </div>
+    </section>
+
+    <!-- Privacy -->
+    <section id="privacy" class="section reveal" data-section="privacy" aria-labelledby="privacy-heading">
+      <div class="container narrow">
+        <h2 id="privacy-heading" data-i18n="privacy.title">Privacy</h2>
+        <p data-i18n="privacy.text">This site has no cookies, analytics or trackers and does not collect personal data. Your language choice is stored only in your own browser (localStorage). The contact form runs entirely in your browser. I publish only information I chose to share: no phone number, home address, grades or documents.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p data-i18n="footer.text">© 2026 Daniyal Nurtaza. Built for KBTU Software Engineering TSIS #01.</p>
+      <p><a href="#privacy" data-i18n="nav.privacy">Privacy</a> · <a href="#intro" data-i18n="footer.top">Back to top</a></p>
+    </div>
+  </footer>
+</body>
+</html>

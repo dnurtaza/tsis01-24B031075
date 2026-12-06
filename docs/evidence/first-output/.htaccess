@@ -1,0 +1,14 @@
+# Serve text as UTF-8
+AddDefaultCharset UTF-8
+
+# Custom 404 page
+ErrorDocument 404 /404.html
+
+# Force HTTPS (InfinityFree runs behind a proxy, so X-Forwarded-Proto is checked too)
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Do not list directory contents
+Options -Indexes
