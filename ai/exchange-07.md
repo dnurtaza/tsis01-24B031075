@@ -56,7 +56,7 @@ uploaded
 ## Problems found
 
 - Navigating the browser to the site initially returned a cached old page — a test-environment trap; checks were repeated on a fresh URL and with `cache: no-store`.
-- Whether InfinityFree honours `Header set Cache-Control` for HTML must be re-checked after the last upload (the host may override it).
+- Whether InfinityFree honours `Header set Cache-Control` for HTML had to be re-checked after the last upload: verified 22:57 — `/` now returns `Cache-Control: no-cache`.
 
 ## Changes made
 
