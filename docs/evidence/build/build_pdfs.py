@@ -141,7 +141,7 @@ def report():
     # Appendix B: screenshots
     ev = DOCS / "evidence"
     shots = []
-    for sub_dir in ["deployed", "automated/local-run", "review"]:
+    for sub_dir in ["deployed", "manual", "automated/local-run", "review"]:
         d = ev / sub_dir
         if d.exists():
             shots += sorted(list(d.glob("*.png")) + list(d.glob("*.jpg")))

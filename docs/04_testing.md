@@ -42,16 +42,19 @@ Static checks performed in addition:
 
 ## Manual user testing
 
-| Item | Value |
-| --- | --- |
-| Tester | Daniyal Nurtaza (the author). No second person tested the site; the teacher allowed self-testing because of the deadline |
-| Date / time | 2026-12-06, ≈22:58 (UTC+5), after the final v1.0 upload |
-| Device / browser | iPhone, Safari (real device, not emulation) |
-| Target | https://24b031075.fast-page.org |
-| Tasks | Switch KK → RU → EN; open the menu → Projects; submit the contact form empty, then filled; open `/abc` |
-| Result | All tasks completed; no problems reported ("all ok, problem: no") |
+Two manual tests on real devices against the hosted site https://24b031075.fast-page.org.
 
-Limitation: a self-test by the developer is weaker than a test by another person, because the developer already knows where everything is. This is recorded as test T-28.
+| | T-29 — second person | T-28 — author |
+| --- | --- | --- |
+| Tester | Asset Abdirakhman (classmate) | Daniyal Nurtaza (author) |
+| Time (06.12.2026, UTC+5) | ≈22:03 | ≈22:58 |
+| Build tested | Build deployed at that time (before the review fixes) | Final v1.0 build |
+| Device / browser | Desktop browser (dark theme, Russian interface) | iPhone, Safari |
+| Tasks | Language switching, navigation, projects and their links | Switch KK → RU → EN; menu → Projects; contact form empty, then filled; open `/abc` |
+| Result | Everything worked as expected; no problems found. Result relayed to me after the test | All tasks completed; no problems found |
+| Evidence | Screenshot of the Russian Projects section: `evidence/manual/asset-ru-projects.jpg` | This table |
+
+Limitation: Asset's test ran on the earlier build, so the review fixes and the cache fix (D-15) were checked by the hosted automated run (T-21…T-27) and my own iPhone test, not by him.
 
 ## Defects and corrections
 
