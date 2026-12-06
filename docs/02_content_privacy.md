@@ -2,7 +2,7 @@
 
 ## Content inventory (kk, ru, en)
 
-All strings are stored in `src/assets/js/i18n.js` (≈110 keys × 3 languages). Every key exists in all three languages — verified by test T-02.
+All strings are stored in `src/assets/js/i18n.js` (142 keys × 3 languages). Every key exists in all three languages — verified by test T-02.
 
 | Block (`data-section`) | Content items | kk | ru | en | Source / owner |
 | --- | --- | --- | --- | --- | --- |
