@@ -16,7 +16,8 @@ Traceability: every acceptance criterion AC-01…AC-12 in [`requirements.csv`](r
 | AC-10 translated alt text | T-10 |
 | AC-11 privacy statement | T-11 |
 | AC-12 404 page | T-14 |
-| (no AC) markers/meta, axe-core, console/HTTP errors | T-05, T-12, T-13 |
+| AC-09 also on 404 | T-20 |
+| (no AC) markers/meta, axe-core, console/HTTP errors, i18n failure, reveal opacity | T-05, T-12, T-13, T-18, T-19 |
 
 ## Automated checks
 
@@ -26,11 +27,12 @@ Tool: [`evidence/automated/site_tests.py`](evidence/automated/site_tests.py) —
 | --- | --- | --- | --- | --- |
 | Local run 1 | `python3 -m http.server` on `src/` | 2026-12-06 | 15/16 PASS — T-08 FAIL (test defect D-02) | console output in exchange log |
 | Local run 2 | same, after D-02 fix | 2026-12-06 | 16/16 PASS | `evidence/automated/local-run/results.json` |
-| Local run 3 | same, after subjects rework (exchange 03) | 2026-12-06 | 16/16 PASS | `evidence/automated/local-run/` (screenshots + results.json) |
+| Local run 3 | same, after subjects rework (exchange 03) | 2026-12-06 | 16/16 PASS | exchange 03 |
+| Local run 4 | same, after review fixes (exchange 05) + new tests T-18…T-20 | 2026-12-06 | 19/19 PASS | `evidence/automated/local-run/` (screenshots + results.json) |
 
 Static checks performed in addition:
 
-- `node` loads `i18n.js` and confirms 121 keys in each of kk / ru / en (same key set).
+- `node` loads `i18n.js` and confirms the same key set in kk / ru / en (also covered by T-02 on every run).
 - All `.svg` files parse as XML; `submission.json` parses as JSON.
 - Page weight: 57 KB for HTML + CSS + JS + images before the subjects rework, 70 KB after (NFR-06 < 100 KB).
 - `git grep -i -E 'http://|password|token|\+7|@gmail' -- src/` → 3 matches, all harmless: the CSS comment "Design tokens" and the SVG `xmlns="http://www.w3.org/2000/svg"` namespace identifiers (not network requests).
@@ -48,7 +50,8 @@ Checklist given to the tester: open the site on a phone; switch KK → RU → EN
 | D-01 | Full-page screenshot review (T-17) | Sections below the fold had `opacity: 0` until the IntersectionObserver fired, so full-page captures, print and slow devices showed empty areas | High (content invisible to graders/screenshots) | Animation now plays only when a section enters the viewport; content is never hidden by default | `a49e7b9` | T-17 PASS |
 | D-02 | Automated run 1 (T-08) | Test read the popup's final URL; the test machine cannot reach t.me, so it saw `chrome-error://` | Low (test defect, not a site defect) | Test now checks the URL the popup requested | `97dd974` | T-08 PASS |
 | D-03 | Visual review after exchange 03 | Course codes in the subjects list were misaligned (auto-sized grid column) | Low | Fixed `5.6rem` code column; single column under 480 px | `d45dd0b` | T-15 PASS, screenshots |
-| D-04 | Author review (exchange 02/03) | AI draft subject list contained courses not in my study plan (law, circuits) | High (false claim) | Replaced with the 17 courses from my KBTU transcript | `d45dd0b` | T-02 PASS, manual check |
+| D-04 | Author review (exchange 02/03/05) | AI draft subject list contained courses not in my study plan (law, circuits) and a guessed current semester | High (false claim) | Replaced with the 29 courses from my KBTU transcript | `d45dd0b`, `dd56167` | T-02 PASS, manual check |
+| D-05…D-14 | Agentic review F-01…F-11 (`05_ai_review.md`) | Blank page if `i18n.js` fails; clipped focus; missing headers; no skip link on 404; clipboard order; fade on reveal; doubled link name; missing semester; list semantics; CSS fallback | Medium/low | Review decisions R-01…R-11 | `dd56167` | T-18, T-19, T-20 PASS; 19/19 |
 
 ## HTTPS, input validation, secrets, authentication, failure handling, backup
 

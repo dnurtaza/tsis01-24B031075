@@ -13,7 +13,7 @@ Instructions for any AI coding agent (Claude, Cursor, Copilot, etc.) working in 
 
 ```bash
 python3 -m http.server 8765 --directory src                       # local preview
-python3 docs/evidence/automated/site_tests.py http://localhost:8765 /tmp/out [axe.min.js] [chrome-path]   # 16 browser tests
+python3 docs/evidence/automated/site_tests.py http://localhost:8765 /tmp/out [axe.min.js] [chrome-path]   # 19 browser tests
 npx @mermaid-js/mermaid-cli -i docs/diagrams/<name>.mmd -o docs/diagrams/<name>.png      # render diagrams
 git tag v1.0 && git push origin v1.0                              # release (only once, at submission)
 ```

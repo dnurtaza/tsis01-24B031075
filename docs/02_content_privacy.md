@@ -6,9 +6,9 @@ All strings are stored in `src/assets/js/i18n.js` (≈110 keys × 3 languages). 
 
 | Block (`data-section`) | Content items | kk | ru | en | Source / owner |
 | --- | --- | --- | --- | --- | --- |
-| intro | Name, role, introduction, 2 buttons | ✔ | ✔ | ✔ | Text: Daniyal Nurtaza (facts), wording drafted with Claude and reviewed by the author |
+| intro | Name, role, introduction, 2 buttons | ✔ | ✔ | ✔ | Text: Daniyal Nurtaza (facts), wording drafted with Claude |
 | education | KBTU, SITE, CSS major, period; Gymnasium No. 3 (Pavlodar) | ✔ | ✔ | ✔ | Author |
-| subjects | 17 courses grouped by semester (KBTU code, name, one-line description) + 2 current courses | ✔ | ✔ | ✔ | Author's KBTU study plan; the transcript screenshot was used privately and is **not** committed because it contains grades and GPA |
+| subjects | 29 courses in 5 semesters (KBTU code, name, one-line description), including the current 2026–2027 Fall | ✔ | ✔ | ✔ | Author's KBTU study plan; the transcript screenshot was used privately and is **not** committed because it contains grades and GPA |
 | activities | Hobbies (guitar, programming); achievements (programmer since 14, 3rd place hackathon 2023); sports (volleyball, basketball, judo, hackathons) | ✔ | ✔ | ✔ | Author |
 | projects | weplay.io, ARHI.TEACH, Smart Campus, this site | ✔ | ✔ | ✔ | Author; ARHI.TEACH description checked against arhiteach.com on 06.12.2026 |
 | plans | 5 plans | ✔ | ✔ | ✔ | Author |

@@ -1,4 +1,4 @@
-URL: https://
-Commit: v1.0
-Test credentials: see submission form / not required
-Known limitations:
+Website URL: https://24b031075.fast-page.org
+Test login: none (the site has no authentication, has_auth = false)
+Languages: Kazakh, Russian, English — buttons KK / RU / EN in the header (also ?lang=kk|ru|en)
+How to check: open the URL, switch languages, open the menu at phone width, try the contact form (empty, then filled), open /any-unknown-page for the 404 page.
