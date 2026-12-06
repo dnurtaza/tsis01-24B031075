@@ -8,7 +8,7 @@ All strings are stored in `src/assets/js/i18n.js` (≈110 keys × 3 languages). 
 | --- | --- | --- | --- | --- | --- |
 | intro | Name, role, introduction, 2 buttons | ✔ | ✔ | ✔ | Text: Daniyal Nurtaza (facts), wording drafted with Claude and reviewed by the author |
 | education | KBTU, SITE, CSS major, period; Gymnasium No. 3 (Pavlodar) | ✔ | ✔ | ✔ | Author |
-| subjects | 8 course cards with one-line descriptions | ✔ | ✔ | ✔ | Author's course list |
+| subjects | 17 courses grouped by semester (KBTU code, name, one-line description) + 2 current courses | ✔ | ✔ | ✔ | Author's KBTU study plan; the transcript screenshot was used privately and is **not** committed because it contains grades and GPA |
 | activities | Hobbies (guitar, programming); achievements (programmer since 14, 3rd place hackathon 2023); sports (volleyball, basketball, judo, hackathons) | ✔ | ✔ | ✔ | Author |
 | projects | weplay.io, ARHI.TEACH, Smart Campus, this site | ✔ | ✔ | ✔ | Author; ARHI.TEACH description checked against arhiteach.com on 06.12.2026 |
 | plans | 5 plans | ✔ | ✔ | ✔ | Author |
@@ -34,7 +34,8 @@ No photographs of the author or of other people are published. No certificates a
 | Full name (Daniyal Nurtaza / Нұртаза Даниял) | Public | Needed for a personal site |
 | University, school, major, enrolment year (2024) | Public | Required content |
 | Previous high school name and city | Public | Required content; no class/graduation details |
-| Courses studied | Public | Required content; no grades |
+| Courses studied (codes and names) | Public | Required content |
+| Grades, credits, GPA | Omitted | Course rule; transcript not committed |
 | Hobbies, sports, achievements | Public | Required content |
 | Projects and public URLs | Public | Already public sites |
 | Telegram, GitHub, LinkedIn, Instagram handles | Public | Author chose them as public contact |

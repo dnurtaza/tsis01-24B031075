@@ -254,3 +254,23 @@ ul, ol { margin: 0; padding: 0; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ===== Subjects by semester ===== */
+.semester-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 16px; }
+.semester { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+.semester h3 { color: var(--accent); font-size: 1rem; text-transform: none; }
+.subject-list { list-style: none; display: grid; gap: 10px; }
+.subject-list li { display: grid; grid-template-columns: 5.6rem 1fr; column-gap: 10px; }
+.subject-list strong { grid-column: 2; }
+.subject-list span[data-i18n] { grid-column: 2; color: var(--muted); font-size: .94rem; }
+.subject-list .code {
+  grid-column: 1; grid-row: 1 / span 2; align-self: start; justify-self: start;
+  font: 600 .75rem/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: var(--accent-soft); color: var(--accent-strong); padding: 1px 6px; border-radius: 6px;
+}
+.subject-list li:not(:has(.code)) strong, .subject-list li:not(:has(.code)) span { grid-column: 1 / -1; }
+@media (max-width: 480px) {
+  .subject-list li { grid-template-columns: 1fr; }
+  .subject-list .code { grid-row: auto; margin-bottom: 2px; }
+  .subject-list strong, .subject-list span[data-i18n] { grid-column: 1; }
+}
